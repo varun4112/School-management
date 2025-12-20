@@ -1,4 +1,4 @@
-import { IsEmail,IsNotEmpty,IsString,MinLength,MaxLength } from "class-validator";
+import { IsEmail,IsNotEmpty,IsString,MinLength,MaxLength,IsNumber } from "class-validator";
 
 
 export class LoginDto {
@@ -22,4 +22,29 @@ export class addSchoolDto{
     @MinLength(1)
     @MaxLength(255)
     name: string;
+
+    @IsNotEmpty()
+    @IsString()
+    @MinLength(1)
+    @MaxLength(255)
+    address: string;
+
+    @IsNotEmpty()
+    @IsString()
+    @MinLength(1)
+    @MaxLength(255)
+    phone: string;
+
+    @IsEmail()
+    @IsNotEmpty()
+    @IsString()
+    @MinLength(1)
+    @MaxLength(255)
+    email: string;
+}
+
+export class activateDeactivateSchoolDto{
+    @IsNotEmpty()
+    @IsNumber()
+    School_id: number;
 }

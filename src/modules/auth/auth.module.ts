@@ -11,8 +11,8 @@ import { JwtAuthGuard } from './guard/jwt-auth.guard';
   imports: [
     PassportModule,
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'dev_secret',
-      signOptions: { expiresIn: '1h' },
+      secret: process.env.JWT_SECRET,
+      signOptions: { expiresIn: '15d' },
     }),
   ],
   controllers: [AuthController],
